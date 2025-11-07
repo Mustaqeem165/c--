@@ -1,0 +1,7 @@
+Hello, World!
+This is C++ file handling.
+Student 1: present 19 absent 6 present 19 absent 6 present 19 absent 6 present 19 absent 6 present 19 absent 6 
+Student 2: present 19 absent 6 present 19 absent 6 present 19 absent 6 present 19 absent 6 present 19 absent 6 
+Student 3: present 19 absent 6 present 19 absent 6 present 19 absent 6 present 19 absent 6 present 19 absent 6 
+Student 4: present 19 absent 6 present 19 absent 6 present 19 absent 6 present 19 absent 6 present 19 absent 6 
+Student 5: present 19 absent 6 present 19 absent 6 present 19 absent 6 present 19 absent 6 present 19 absent 6 
