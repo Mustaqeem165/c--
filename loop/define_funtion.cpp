@@ -76,7 +76,7 @@
 #define SHOW_AUTHOR
 using namespace std;
 
-int main() {
+int main() { 
     string name;
 
     cout << GREETING << " What's your name? ";

@@ -101,7 +101,8 @@ void displayInvoice(Product products[], int size, const string& customerName) {
 
     float totalAmount = 0;
 
-    for (int i = 0; i < size; i++) {
+    for (int i = 0; i < size; i++) 
+    {
         cout << products[i].productID << "\t"
              << products[i].productName << "\t\t"
              << products[i].price << "\t"
@@ -122,7 +123,7 @@ void displayInvoice(Product products[], int size, const string& customerName) {
 }
 
 int main() {
-    const int SIZE = 5;
+    const int SIZE = 3;
     Product products[SIZE];
 
     string customerName;

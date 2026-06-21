@@ -1,31 +1,34 @@
-// #include <iostream>
-// using namespace std;
+#include <iostream>
+using namespace std;
 
-// // Recursive function to calculate factorial
-// int factorial(int n) {
-//     if (n <= 1)
-//         return 1;
-//     return n * factorial(n - 1);
-// }
+// Recursive function to calculate factorial
+int factorial(int n) {
+    if (n <= 1)
+        return 1;
+    return n * factorial(n - 1);
+}
 
-// // Recursive function to calculate nth Fibonacci number
-// int fibonacci(int n) {
-//     if (n <= 1)
-//         return n;
-//     return fibonacci(n - 1) + fibonacci(n - 2);
-// }
+// Recursive function to calculate nth Fibonacci number
+int fibonacci(int n) {
+    if (n>=0){
+    if (n <= 1)
+        return n;
+    }
+    return fibonacci(n - 1) + fibonacci(n - 2);
+    //cout << "Fibonacci number at position " << n << " is: " << fibonacci(n) << endl;
+}
 
-// int main() {
-//     int number;
-//     cout << "Enter a number: ";
-//     cin >> number;
+int main() {
+    int number;
+    cout << "Enter a number: ";
+    cin >> number;
 
-//     // Display the results
-//     cout << "Factorial of " << number << " is: " << factorial(number) << endl;
-//     cout << "Fibonacci number at position " << number << " is: " << fibonacci(number) << endl;
+    // Display the results
+    cout << "Factorial of " << number << " is: " << factorial(number) << endl;
+    cout << "Fibonacci number at position " << number << " is: " << fibonacci(number) << endl;
 
-//     return 0;
-// }
+    return 0;
+}
 
 
 
@@ -108,28 +111,28 @@
 
 
 
-#include <iostream>
-using namespace std;
+// #include <iostream>
+// using namespace std;
 
-// Function to calculate Fibonacci numbers
-int fibonacci(int n) {
-    if (n <= 1) {
-        return n; // Base case: 0 or 1
-    } else {
-        return  fibonacci(n - 1) + fibonacci(n - 2); // Recursive case
-    }
-}
+// // Function to calculate Fibonacci numbers
+// int fibonacci(int n) {
+//     if (n <= 1) {
+//         return n; // Base case: 0 or 1
+//     } else {
+//         return  fibonacci(n - 1) + fibonacci(n - 2); // Recursive case
+//     }
+// }
 
-int main() {
-    int num;
-    cout << "Enter the number of terms: ";
-    cin >> num;
+// int main() {
+//     int num;
+//     cout << "Enter the number of terms: ";
+//     cin >> num;
 
-    cout << "Fibonacci sequence: ";
-    for (int i = 0; i < num; i++) {
-        cout << fibonacci(i) << " ";
-    }
-    cout << endl;
+//     cout << "Fibonacci sequence: ";
+//     for (int i = 0; i < num; i++) {
+//         cout << fibonacci(i) << " ";
+//     }
+//     cout << endl;
 
-    return 0;
-} 
+//     return 0;
+// } 

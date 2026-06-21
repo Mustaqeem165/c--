@@ -159,8 +159,12 @@ using namespace std;
 
 int main() {
     vector<string> names = {"Ali", "Taimoor", "Zain", "Mustaqeem"};
-    for (size_t i = 0; i < names.size(); ++i) {
-        cout << "Name " << i + 1 << ": " << names[i] << '\n';
+   for (size_t i = 0; i < names.size(); ++i)
+   {
+    cout<<" "<<names[i];
+   }
+   for (string name : names) {
+        cout  << name << '\n';
     }
     return 0;
 }

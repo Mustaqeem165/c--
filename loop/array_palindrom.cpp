@@ -1,13 +1,13 @@
 // #include <iostream>
 // using namespace std;
 
-// bool isPalindrome(int arr[], int n) {
-//     for (int i = 0; i < n / 2; i++) {
-//         if (arr[i] != arr[n - i - 1])
-//             return false;
-//     }
-//     return true;
-// }
+bool isPalindrome(int arr[], int n) {
+    for (int i = 0; i < n / 2; i++) {
+        if (arr[i] != arr[n - i - 1])
+            return false;
+    }
+    return true;
+ }
 
 // int main() {
 //     int arr[] = {1, 2, 3, 2, 1};
@@ -50,3 +50,40 @@ int main() {
 
     return 0;
 }
+
+class Solution {
+public:
+    bool isAlpha(char ch){
+        if (ch >= '0'&& ch<='9'|| tolower(ch)>='a'&& tolower(ch)<='z'){
+            return true;
+        }
+        else{
+            return false;
+        }
+    }
+    bool isPalindrome(string s) {
+        int left = 0;
+        int right = s.size() - 1;
+
+        while (left < right) {
+            if (!isAlpha(s[left])){
+                left++; continue;
+            }
+            if (!isAlpha(s[right])){
+                right--; continue;
+            }
+
+            if (tolower(s[left]) != tolower(s[right])) {
+                return false;
+            }
+
+            left++;
+            right--;
+        }
+
+        return true;
+    }
+};
+
+//y.find(part)
+//y.erase (s.find(), part.size())

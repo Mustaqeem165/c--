@@ -128,44 +128,221 @@
 
 
 
+// #include <iostream>
+// using namespace std;
+//  class Employee{
+//     public:
+//     int eID;
+//     string eName;
+//     string eDepartment;
+// string eGender;
+// void InputData( int id, string name, string department , string gender){
+//     eID = id;
+//     eName = name;
+//     eDepartment = department;
+//     eGender = gender;
+//  }
+
+//  void DisplayData(){
+//     cout<<endl<<" Employee Details "<<endl;
+//     cout<<"------------------"<<endl;
+//     cout<<" Employee ID: "<<eID<<endl;
+//     cout<<" Employee Name: "<<eName<<endl;
+//     cout<<" Employee Department: "<<eDepartment<<endl;
+//     cout<<" Employee    Gender: "<<eGender<<endl;
+//  }
+// };
+
+// int main(){
+//     Employee emp1;
+//     int id;
+//     string name, department, gender;
+//     cout<<" Enter Employee ID: ";
+//     cin>>id;
+//     cout<<" Enter Employee Name: ";
+//     getline (cin>>ws, name);
+//     cout<<" Enter Employee Department: ";
+//     getline (cin>>ws, department);
+//     cout<<" Enter Employee Gender: ";
+//     getline (cin>>ws, gender);
+//     emp1.InputData (id, name, department, gender);
+//     emp1.DisplayData();
+//     return 0;
+// }
+
+
+// #include <iostream>
+// using namespace std;
+// class Base 
+// {
+// public:
+//     virtual void display() 
+//     {
+//         cout << "Base class display" << endl;
+//     }
+// };
+
+// class Derived : public Base 
+// {
+// public:
+//     void display() override 
+//     {
+//         cout << "Derived class display" << endl;
+//     }
+// };
+
+// int main() 
+// {
+//     Base* ptr;
+//     Derived d;
+    
+//     ptr = &d;
+
+//     ptr->Base::display(); // Explicitly calling the base class display
+//     ptr->display();
+//     delete ptr; // Freeing allocated memory
+//     return 0;
+// }
+
+
+
+
+
+// #include <iostream>
+// using namespace std;
+
+// // Base concrete class
+// class Base {
+// public:
+//     void commonFeature() {
+//         cout << "Base: Common feature available to all.\n";
+//     }
+// };
+
+// // Abstract class
+// class AbstractLevel1 : public Base {
+// public:
+//     virtual void featureA() = 0;
+// };
+
+// // Concrete implementation
+// class ConcreteLevel1 : public AbstractLevel1 {
+// public:
+//     void featureA() override {
+//         cout << "ConcreteLevel1: Implementing featureA.\n";
+//     }
+// };
+
+// // Another abstract class
+// class AbstractLevel2 : public ConcreteLevel1 {
+// public:
+//     virtual void featureB() = 0;
+// };
+
+// // Concrete implementation
+// class ConcreteLevel2 : public AbstractLevel2 {
+// public:
+//     void featureB() override {
+//         cout << "ConcreteLevel2: Implementing featureB.\n";
+//     }
+// };
+
+// // Extra interface
+// class InterfaceExtra {
+// public:
+//     virtual void extraFeature() = 0;
+// };
+
+// // Final concrete class
+// class FinalClass : public ConcreteLevel2, public InterfaceExtra {
+// public:
+//     void extraFeature() override {
+//         cout << "FinalClass: Implementing extraFeature.\n";
+//     }
+// };
+
+// int main() {
+//     // ✅ Object created on heap
+//     FinalClass* obj = new FinalClass();
+
+//     // Access methods
+//     obj->commonFeature();   // From Base
+//     obj->featureA();        // From AbstractLevel1 → implemented in ConcreteLevel1
+//     obj->featureB();        // From AbstractLevel2 → implemented in ConcreteLevel2
+//     obj->extraFeature();    // From InterfaceExtra → implemented in FinalClass
+
+//     // ✅ Free memory
+//     delete obj;
+
+//     return 0;
+// }
+
+
+
 #include <iostream>
 using namespace std;
- class Employee{
-    public:
-    int eID;
-    string eName;
-    string eDepartment;
-string eGender;
-void InputData( int id, string name, string department , string gender){
-    eID = id;
-    eName = name;
-    eDepartment = department;
-    eGender = gender;
- }
 
- void DisplayData(){
-    cout<<endl<<" Employee Details "<<endl;
-    cout<<"------------------"<<endl;
-    cout<<" Employee ID: "<<eID<<endl;
-    cout<<" Employee Name: "<<eName<<endl;
-    cout<<" Employee Department: "<<eDepartment<<endl;
-    cout<<" Employee    Gender: "<<eGender<<endl;
- }
+class Person {
+public:
+    virtual void getDetails() = 0;
+    virtual ~Person() {
+       // cout << "Person destructor called\n";
+    }
 };
 
-int main(){
-    Employee emp1;
-    int id;
-    string name, department, gender;
-    cout<<" Enter Employee ID: ";
-    cin>>id;
-    cout<<" Enter Employee Name: ";
-    getline (cin>>ws, name);
-    cout<<" Enter Employee Department: ";
-    getline (cin>>ws, department);
-    cout<<" Enter Employee Gender: ";
-    getline (cin>>ws, gender);
-    emp1.InputData (id, name, department, gender);
-    emp1.DisplayData();
+class Staff : public Person {
+protected:
+    string department;
+public:
+    Staff(string dept = "Unknown") : department(dept) {
+        cout << "Staff constructor called\n";
+    }
+    virtual void calculateSalary() = 0;
+    // ~Staff() override {
+    //     cout << "Staff destructor called\n";
+    // }
+};
+
+class Teacher : public Staff {
+    string name;
+    int age;
+public:
+    Teacher() : Staff("General"), name("Unnamed"), age(0) {
+        cout << "Teacher default constructor called\n";
+    }
+    Teacher(string n, int a, string dept) : Staff(dept), name(n), age(a) {
+        cout << "Teacher parameterized constructor called\n";
+    }
+    void getDetails() override {
+        cout << "Teacher: " << name << ", Age: " << age
+             << ", Department: " << department << endl;
+    }
+    void calculateSalary() override {
+        cout << "Salary calculated for Teacher: " << name << endl;
+    }
+    ~Teacher() override {
+        cout << "Teacher destructor called\n";
+    }
+};
+
+int main() {
+    // Person* t1 = new Teacher();
+    // t1->getDetails();
+    // t1->calculateSalary();
+
+    Person* t1 = new Teacher();
+    t1->getDetails();
+
+   // static_cast<Staff*>(t1)->calculateSalary();  // cast to Staff
+    delete t1;
+        
+        cout << "---------------------" << endl;
+        cout << "Creating second Teacher object \n " << endl;
+
+    Staff* t2 = new Teacher("xyz", 22, "Computer Science");
+    t2->getDetails();
+    t2->calculateSalary();
+
+    delete t2;
     return 0;
 }

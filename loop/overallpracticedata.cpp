@@ -384,7 +384,7 @@ int main()
                     balance = balance - amount;
                     cout << "\nTransaction successful.";
                     cout << "\nRemaining balance is " << balance;
-                }e
+                }
                 else
                 {
                     cout << "\nInsufficient balance. Please enter a valid amount.";

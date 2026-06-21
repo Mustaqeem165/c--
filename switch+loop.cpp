@@ -1,5 +1,5 @@
-//#include <iostream>
-// using namespace std;
+// #include <iostream>
+//  using namespace std;
 
 // int main()
 // {
@@ -35,45 +35,45 @@
 
 // }
 
-
-
-
 // count how many times pizza, burger and pasta select
+
+
+
 #include <iostream>
 using namespace std;
 int main()
 {
-    int  a;
-    int pizzacount =0, burgercount =0 , pastacount=0, defaultcount=0;
-    int i=1;
-    while ( i<=15)
+  int a;
+  int pizzacount = 0, burgercount = 0, pastacount = 0, defaultcount = 0;
+  int i = 1;
+  while (i <= 15)
+  {
+    cout << "\n enter the number b/w 1 to 3 = ";
+    cin >> a;
+    switch (a)
     {
-    cout<<"\n enter the number ";
-    cin>>a;
-    switch(a)
-   {
-     case 1:
-     cout<<" pizza";
-     pizzacount++;
-     break;
-     case 2:
-     cout<<" burger ";
-     burgercount++;
-     break;
-     case 3:
-     cout<<" pasta ";
-     pastacount++;
-     break;
-     default:
-     cout<<" enter the valid number ";
-     defaultcount++;
-     i--;
+    case 1:
+      cout << " pizza";
+      pizzacount++;
+      break;
+    case 2:
+      cout << " burger ";
+      burgercount++;
+      break;
+    case 3:
+      cout << " pasta ";
+      pastacount++;
+      break;
+    default:
+      cout << " enter the valid number ";
+      defaultcount++;
+      i--;
     }
     i++;
-    }
-   cout<<" \n pizza type press "<<pizzacount<<" times \n ";
-   cout<<" \n burger type press "<<burgercount<<" times \n ";
-   cout<<" \n pasta type press "<< pastacount<<" times \n ";
-   cout<<" \n default type press "<<defaultcount<<" times \n ";
-    return 0;
+  }
+  cout << " \n pizza  press " << pizzacount << " times \n ";
+  cout << " \n burger  press " << burgercount << " times \n ";
+  cout << " \n pasta  press " << pastacount << " times \n ";
+  cout << " \n default  press " << defaultcount << " times \n ";
+  return 0;
 }

@@ -170,28 +170,68 @@
 
 
 
-#include<iostream>
+// #include<iostream>
+// using namespace std;
+// int main()
+// {
+//     int n;
+//     cout << "Enter the number: ";
+//     cin >> n;
+//     if (n <= 1) {
+//         cout << "Neither prime nor composite" << endl;
+//         return 0;
+//     }
+//     int prime=0;
+//     for (int x = 2; x <= n / 2; x++) {
+//         if (n % x == 0) {
+//             cout<<x<<" ";
+//            prime++;
+//         }
+//     }
+//     if (prime!=0) {
+//         cout << "Composite" << endl;
+//     } else {
+//         cout << "Prime" << endl;
+//     }
+//     return 0;
+// }
+
+// sieve of eratosthenes
+
+#include <iostream>
+#include <vector>
+#include <climits>
 using namespace std;
-int main()
-{
-    int n;
-    cout << "Enter the number: ";
-    cin >> n;
-    if (n <= 1) {
-        cout << "Neither prime nor composite" << endl;
-        return 0;
-    }
-    int prime=0;
-    for (int x = 2; x <= n / 2; x++) {
-        if (n % x == 0) {
-            cout<<x<<" ";
-           prime++;
+
+class Solution {
+public:
+    int countPrimes(int n) {
+        if (n <= 2) return 0; 
+
+        vector<bool> isprime(n, true);
+        isprime[0] = isprime[1] = false;
+
+        int count = 0;
+        for (int i = 2; i < n; i++) {
+            if (isprime[i]) {
+                count++;
+                if ((long long)i * i < n) {
+                    for (int j = i * i; j < n; j += i) {
+                        isprime[j] = false;
+                    }
+                }
+            }
         }
+        return count;
     }
-    if (prime!=0) {
-        cout << "Composite" << endl;
-    } else {
-        cout << "Prime" << endl;
-    }
+};
+
+int main() {
+    Solution sol;
+    int n ;
+    cout<<"enter n";
+    cin>>n;
+    cout << "Number of primes between 2 and " << n << ": " 
+         << sol.countPrimes(n) << endl;
     return 0;
 }

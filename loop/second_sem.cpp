@@ -2,9 +2,11 @@
 using namespace std;
 
 int main() {
-    int size = 5;
-    int *Pointer = new int[size];
-
+    int size ;
+    cout<<"enter the size of array: ";
+    cin>>size;
+    int *Pointer = new int[size]; // array without name 
+    cout<<"elemnts of array "<<endl;
     for (int i = 0; i < size; i++) {
         cout << "Element " << i + 1 << ": ";
         cin >> *(Pointer + i);
@@ -15,6 +17,6 @@ int main() {
         cout << *(Pointer + j) << " ";
     }
 
-    delete [] Pointer; // Correct memory deallocation
+    delete [] Pointer; 
     return 0;
 }

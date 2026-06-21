@@ -22,6 +22,7 @@
 using namespace std;
 int main()
 {
+
     string n;
     cout << "Enter the words  : ";
     getline(cin,n);
@@ -54,7 +55,8 @@ int main()
 // }
 
 
-
+// for number 
+// cout<<(int)(log10(n) +1)<<endl;
 
 
 // #include<iostream>
@@ -133,3 +135,7 @@ int main()
 // }
 //     return 0;
 // }
+
+
+
+//Armstrong number is the number which have all digit cube sum is itself 
